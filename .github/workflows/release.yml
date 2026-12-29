@@ -1,0 +1,26 @@
+name: Create Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - run: dotnet restore RavexNexus.sln
+      - run: dotnet build RavexNexus.sln -c Release --no-restore
+      - run: dotnet test RavexNexus.sln -c Release --no-build
+      - run: dotnet publish src/Ravex.Nexus.App/Ravex.Nexus.App.csproj -c Release -r win-x64 --self-contained false -o artifacts/RAVEX-NEXUS
+      - run: Compress-Archive -Path artifacts/RAVEX-NEXUS/* -DestinationPath RAVEX-NEXUS-Final.zip
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: RAVEX-NEXUS-Final.zip

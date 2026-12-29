@@ -1,0 +1,13 @@
+.vs/
+.vscode/
+bin/
+obj/
+artifacts/
+dist/
+TestResults/
+*.user
+*.suo
+*.pdb
+*.zip
+native/build/
+**/AppPackages/

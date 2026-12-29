@@ -1,0 +1,32 @@
+<Window x:Class="Ravex.Nexus.App.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="RAVEX Settings" Width="700" Height="520"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource RavexBackground}"
+        Foreground="{StaticResource RavexText}">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="24">
+      <TextBlock Text="Settings" FontSize="26" FontWeight="SemiBold" Margin="0,0,0,18"/>
+      <GroupBox Header="Privacy" Padding="12" Foreground="{StaticResource RavexText}" Margin="0,0,0,12">
+        <StackPanel>
+          <CheckBox x:Name="HardwareAcceleration" Content="Hardware acceleration (uses system GPU)" IsChecked="True"/>
+          <CheckBox x:Name="BlockThirdPartyCookies" Content="Block third-party cookies" Margin="0,8,0,0"/>
+          <CheckBox x:Name="DoNotTrack" Content="Send Do Not Track" Margin="0,8,0,0"/>
+        </StackPanel>
+      </GroupBox>
+      <GroupBox Header="Browser data" Padding="12" Foreground="{StaticResource RavexText}" Margin="0,0,0,12">
+        <Button Content="Clear browsing history" Width="180" HorizontalAlignment="Left" Click="ClearHistory_Click"/>
+      </GroupBox>
+      <GroupBox Header="Search" Padding="12" Foreground="{StaticResource RavexText}" Margin="0,0,0,12">
+        <ComboBox x:Name="SearchEngine" Width="220" HorizontalAlignment="Left">
+          <ComboBoxItem Content="Google" IsSelected="True"/>
+          <ComboBoxItem Content="DuckDuckGo"/>
+          <ComboBoxItem Content="Bing"/>
+        </ComboBox>
+      </GroupBox>
+      <TextBlock Text="Profile location: %LOCALAPPDATA%\RAVEX-NEXUS"
+                 Foreground="{StaticResource RavexSecondary}" Margin="0,12,0,0"/>
+    </StackPanel>
+  </ScrollViewer>
+</Window>

@@ -1,0 +1,31 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36109.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ravex.Nexus.App", "src\Ravex.Nexus.App\Ravex.Nexus.App.csproj", "{A15ED8B8-29F4-4F86-B64D-AB1D7D0EE0A1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ravex.Nexus.Core", "src\Ravex.Nexus.Core\Ravex.Nexus.Core.csproj", "{9EF8D5CB-ECF5-4EA7-BF01-F5DBD6EEFF12}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ravex.Nexus.Tests", "tests\Ravex.Nexus.Tests\Ravex.Nexus.Tests.csproj", "{AFA0F8CE-7E15-430D-9B92-E8DB64E6C3A1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A15ED8B8-29F4-4F86-B64D-AB1D7D0EE0A1}.Debug|x64.ActiveCfg = Debug|x64
+		{A15ED8B8-29F4-4F86-B64D-AB1D7D0EE0A1}.Debug|x64.Build.0 = Debug|x64
+		{A15ED8B8-29F4-4F86-B64D-AB1D7D0EE0A1}.Release|x64.ActiveCfg = Release|x64
+		{A15ED8B8-29F4-4F86-B64D-AB1D7D0EE0A1}.Release|x64.Build.0 = Release|x64
+		{9EF8D5CB-ECF5-4EA7-BF01-F5DBD6EEFF12}.Debug|x64.ActiveCfg = Debug|x64
+		{9EF8D5CB-ECF5-4EA7-BF01-F5DBD6EEFF12}.Debug|x64.Build.0 = Debug|x64
+		{9EF8D5CB-ECF5-4EA7-BF01-F5DBD6EEFF12}.Release|x64.ActiveCfg = Release|x64
+		{9EF8D5CB-ECF5-4EA7-BF01-F5DBD6EEFF12}.Release|x64.Build.0 = Release|x64
+		{AFA0F8CE-7E15-430D-9B92-E8DB64E6C3A1}.Debug|x64.ActiveCfg = Debug|x64
+		{AFA0F8CE-7E15-430D-9B92-E8DB64E6C3A1}.Debug|x64.Build.0 = Debug|x64
+		{AFA0F8CE-7E15-430D-9B92-E8DB64E6C3A1}.Release|x64.ActiveCfg = Release|x64
+		{AFA0F8CE-7E15-430D-9B92-E8DB64E6C3A1}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+EndGlobal

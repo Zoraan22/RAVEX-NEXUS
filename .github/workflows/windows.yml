@@ -1,0 +1,36 @@
+name: Windows Build and Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Restore
+        run: dotnet restore RavexNexus.sln
+      - name: Build
+        run: dotnet build RavexNexus.sln -c Release --no-restore
+      - name: Test
+        run: dotnet test RavexNexus.sln -c Release --no-build --logger "trx;LogFileName=test-results.trx"
+      - name: Vulnerability audit
+        run: dotnet list RavexNexus.sln package --vulnerable --include-transitive
+      - name: Publish browser
+        run: dotnet publish src/Ravex.Nexus.App/Ravex.Nexus.App.csproj -c Release -r win-x64 --self-contained false -o artifacts/RAVEX-NEXUS
+      - name: Package ZIP
+        run: Compress-Archive -Path artifacts/RAVEX-NEXUS/* -DestinationPath RAVEX-NEXUS-Final.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RAVEX-NEXUS-Final
+          path: |
+            RAVEX-NEXUS-Final.zip
+            TestResults/**/*.trx
